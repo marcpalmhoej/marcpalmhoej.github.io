@@ -191,7 +191,6 @@
       'body.mobile .contact-moved{margin-top:22px !important}' +
       'body.mobile .about-me{top:0 !important}' +
       'body.mobile .contactme-mobile{margin-top:0 !important}' +
-      'body.mobile .about-text p{font-size:calc(var(--font-scale) * var(--font-size) * 1.0435 * 1.15) !important}' +
       'body.mobile .about-text .contactme h2 br{display:none !important}' +
       'body:not(.mobile) column-set:has(.about-me){flex-wrap:nowrap !important}';
     (document.head || document.documentElement).appendChild(st);
