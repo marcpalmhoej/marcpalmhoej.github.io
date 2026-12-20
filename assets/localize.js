@@ -176,9 +176,14 @@
       'line-height:1.45 !important;font-weight:400 !important;color:rgba(255,255,255,.85) !important;letter-spacing:normal !important}' +
       '.address p,.about-text p{margin-top:0 !important;margin-bottom:0 !important}' +
       'body.mobile .address p br{display:none !important}' +
+      'body.mobile column-set:has(.about-me){gap:22px !important}' +
+      'body.mobile column-set:has(.about-me) > column-unit{margin:0 !important;padding:0 !important}' +
+      'body.mobile column-unit[slot="0"] > br,body.mobile .contactme-mobile h2 br,body.mobile .about-me > br:first-child{display:none !important}' +
+      'body.mobile .about-text p br:last-child,body.mobile .clients br:nth-last-child(-n+2){display:none !important}' +
+      'body.mobile .contact-moved{margin-top:22px !important}' +
       'body:not(.mobile) column-set:has(.about-me){flex-wrap:nowrap !important}';
     (document.head || document.documentElement).appendChild(st);
-    var FACTOR = 1.1;
+    var FACTOR = 1.21;
     function widen(first, force) {
       // Measure the column at Cargo's own width, then add exactly +10% via min-width.
       if (!force && first.style.getPropertyValue('min-width')) return;   // already applied
@@ -199,11 +204,18 @@
       document.querySelectorAll('column-set').forEach(function (set) {
         var first = set.querySelector(':scope > column-unit[slot="0"]');
         if (!first || !first.querySelector('.about-me')) return;
-        if (phone) {   // phone: leave Cargo's stacked layout alone
+        if (phone) {   // phone: Contact Me goes last
+          var cm = first.querySelector('.contactme-mobile'), last = set.querySelector(':scope > column-unit:last-of-type');
+          var wrap = cm && cm.parentElement;
+          if (wrap && last && last !== first && wrap.parentElement !== last) {
+            wrap.__home = first; wrap.classList.add('contact-moved'); last.appendChild(wrap);
+          }
           set.style.removeProperty('flex-wrap');
           if (first.style.getPropertyValue('min-width')) first.style.removeProperty('min-width');
           first.__key = null; return;
         }
+        var moved = set.querySelector('.contact-moved');
+        if (moved && moved.__home) { moved.classList.remove('contact-moved'); moved.__home.appendChild(moved); }
         // Keep the three columns in one row in every browser (no :has() needed).
         if (set.style.getPropertyValue('flex-wrap') !== 'nowrap') set.style.setProperty('flex-wrap', 'nowrap', 'important');
         if (force) first.__noWiden = false;
