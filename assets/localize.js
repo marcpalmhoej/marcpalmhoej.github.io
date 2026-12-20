@@ -163,6 +163,14 @@
     (document.head || document.documentElement).appendChild(st);
   })();
 
+  // Works list (desktop): identical space after every project (pages differ in trailing <br>s).
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = 'body:not(.mobile) .stacked-page bodycopy > br{display:none !important}' +
+      'body:not(.mobile) .stacked-page bodycopy > column-set{margin-bottom:20px !important}';
+    (document.head || document.documentElement).appendChild(st);
+  })();
+
   // Info page (desktop): About Me column 10% wider, and its heading aligned with the other columns.
   (function () {
     var st = document.createElement('style');
@@ -183,6 +191,7 @@
       'body.mobile .contact-moved{margin-top:22px !important}' +
       'body.mobile .about-me{top:0 !important}' +
       'body.mobile .contactme-mobile{margin-top:0 !important}' +
+      'body.mobile .about-text p{font-size:calc(var(--font-scale) * var(--font-size) * 1.0435 * 1.15) !important}' +
       'body.mobile .about-text .contactme h2 br{display:none !important}' +
       'body:not(.mobile) column-set:has(.about-me){flex-wrap:nowrap !important}';
     (document.head || document.documentElement).appendChild(st);
