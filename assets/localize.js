@@ -182,6 +182,7 @@
       'body.mobile .about-text p br:last-child,body.mobile .clients br:nth-last-child(-n+2){display:none !important}' +
       'body.mobile .contact-moved{margin-top:22px !important}' +
       'body.mobile .about-me{top:0 !important}' +
+      'body.mobile .contactme-mobile{margin-top:0 !important}' +
       'body.mobile .about-text .contactme h2 br{display:none !important}' +
       'body:not(.mobile) column-set:has(.about-me){flex-wrap:nowrap !important}';
     (document.head || document.documentElement).appendChild(st);
