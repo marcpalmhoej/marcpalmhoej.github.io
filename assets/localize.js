@@ -163,6 +163,14 @@
     (document.head || document.documentElement).appendChild(st);
   })();
 
+  // Desktop menu: name and links 15% bigger.
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = 'body:not(.mobile) .brand{font-size:calc(1.55rem * 1.15) !important}' +
+      'body:not(.mobile) .nav-link{font-size:calc(1.35rem * 1.15) !important}';
+    (document.head || document.documentElement).appendChild(st);
+  })();
+
   // Works list (desktop): identical space after every project (pages differ in trailing <br>s).
   (function () {
     var st = document.createElement('style');
