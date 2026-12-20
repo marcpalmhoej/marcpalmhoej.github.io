@@ -181,6 +181,8 @@
       'body.mobile column-unit[slot="0"] > br,body.mobile .contactme-mobile h2 br,body.mobile .about-me > br:first-child{display:none !important}' +
       'body.mobile .about-text p br:last-child,body.mobile .clients br:nth-last-child(-n+2){display:none !important}' +
       'body.mobile .contact-moved{margin-top:22px !important}' +
+      'body.mobile .about-me{top:0 !important}' +
+      'body.mobile .about-text .contactme h2 br{display:none !important}' +
       'body:not(.mobile) column-set:has(.about-me){flex-wrap:nowrap !important}';
     (document.head || document.documentElement).appendChild(st);
     var FACTOR = 1.21;
