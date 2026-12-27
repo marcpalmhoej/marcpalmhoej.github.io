@@ -184,6 +184,7 @@
     var st = document.createElement('style');
     st.textContent = 'body:not(.mobile) .about-me .contactme h2 br{display:none !important}' +
       'body:not(.mobile) .about-me,body:not(.mobile) .clients,body:not(.mobile) .education-work{top:0 !important;margin-top:0 !important}' +
+      '.education-work .entry-gap{display:block;height:0.5em}' +
       '.about-text,.about-text p,#work,#education,.clients{padding-top:0 !important;margin-top:0 !important;vertical-align:top !important}' +
       '.about-text p,.address p,.address a,' +
       '.clients,#education,#work{' +
@@ -202,7 +203,7 @@
       'body.mobile .about-text .contactme h2 br{display:none !important}' +
       'body:not(.mobile) column-set:has(.about-me){flex-wrap:nowrap !important}';
     (document.head || document.documentElement).appendChild(st);
-    var FACTOR = 1.21;
+    var FACTOR = 1.15;
     function widen(first, force) {
       // Measure the column at Cargo's own width, then add exactly +10% via min-width.
       if (!force && first.style.getPropertyValue('min-width')) return;   // already applied
