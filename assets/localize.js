@@ -389,5 +389,17 @@
     window.addEventListener('scroll', liftMenuButton, true);
     setInterval(liftMenuButton, 200);
   })();
+  // Menu: keep the current section bold and underlined (Info on the info page, Works everywhere else).
+  (function () {
+    setInterval(function () {
+      var onInfo = /^\/(info|about-me)/.test(location.pathname);
+      var want = onInfo ? '/info' : '/';
+      [].forEach.call(document.querySelectorAll('.nav-link'), function (a) {
+        var on = a.getAttribute('href') === want;
+        if (a.classList.contains('active') !== on) a.classList.toggle('active', on);
+      });
+    }, 200);
+  })();
+
   window.__localizeMedia = local;
 })();
