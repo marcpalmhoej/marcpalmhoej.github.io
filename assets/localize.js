@@ -352,7 +352,7 @@
   (function () {
     var css = document.createElement('style');
     css.textContent = '#mp-footer-mobile{display:grid;grid-template-columns:1fr 1fr;align-items:center;box-sizing:border-box;width:auto;clear:both;' +
-      'margin:40px 8px 0;padding:10px 0 calc(14px + env(safe-area-inset-bottom));border-top:1px solid #444;color:rgba(255,255,255,.85);font-size:.95rem;line-height:1.4}' +
+      'margin:40px 8px 0;padding:10px 0 calc(14px + env(safe-area-inset-bottom));border-top:1px solid #444;color:rgba(255,255,255,.85);font-family:"Helvetica Neue",Helvetica,sans-serif,"Helvetica Neue Regular";font-weight:400;font-size:.95rem;line-height:1.5}' +
       '#mp-footer-mobile>div:first-child{text-align:left}#mp-footer-mobile>div:last-child{text-align:right}';
     (document.head || document.documentElement).appendChild(css);
     function ensureMobileFooter() {
@@ -368,7 +368,7 @@
       if (!f) {
         f = document.createElement('div');
         f.id = 'mp-footer-mobile';
-        f.innerHTML = '<div>All Rights Reserved.</div><div>Marc Palmh\u00f8j \u00a9 2026</div>';
+        f.innerHTML = '<div>Marc Palmh\u00f8j \u00a9 2026</div><div>All Rights Reserved.</div>';
       }
       last.parentNode.insertBefore(f, last.nextSibling);
     }
