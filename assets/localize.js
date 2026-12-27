@@ -340,7 +340,7 @@
       bc.setAttribute('data-info-footer', '');
       bc.setAttribute('style', '--fit-height:10px;--resize-parent-width:100%;margin-top:auto');
       bc.innerHTML = '<div id="mp-footer"><div class="mp-footer-inner"><div class="mp-footer-left">All Rights Reserved.</div>' +
-                     '<div class="mp-footer-right">Marc Palmhøj © 2026</div></div></div>';
+                     '<div class="mp-footer-right">Marc Palmhøj © 2027</div></div></div>';
       pc.style.boxSizing = 'border-box'; pc.style.display = 'flex'; pc.style.flexDirection = 'column';
       pc.appendChild(bc);
     }
