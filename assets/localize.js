@@ -186,7 +186,7 @@
       'body:not(.mobile) .about-me,body:not(.mobile) .clients,body:not(.mobile) .education-work{top:0 !important;margin-top:0 !important}' +
       '.education-work .entry-gap{display:block;height:1.39em}' +
       'body.mobile .education-work .entry-gap{height:1.18em}' +
-      'body.mobile .menu-button{left:0 !important;right:0 !important;margin-left:auto !important;margin-right:auto !important}' +
+      'body.mobile .menu-button{left:0 !important;right:0 !important;margin-left:auto !important;margin-right:auto !important;translate:0 8px}' +
       '.about-text,.about-text p,#work,#education,.clients{padding-top:0 !important;margin-top:0 !important;vertical-align:top !important}' +
       '.about-text p,.address p,.address a,' +
       '.clients,#education,#work{' +
