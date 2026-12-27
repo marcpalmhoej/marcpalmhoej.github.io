@@ -348,5 +348,31 @@
     }
     setInterval(ensureFooter, 400);
   })();
+
+  // Footer on phones: one at the very bottom of every page, clear of the menu button.
+  (function () {
+    var css = document.createElement('style');
+    css.textContent = '#mp-footer-mobile{display:flex;justify-content:space-between;align-items:center;box-sizing:border-box;width:auto;clear:both;' +
+      'margin:40px 16px 0;padding:10px 0 80px;border-top:1px solid #444;color:rgba(255,255,255,.85);font-size:.95rem;line-height:1.4}';
+    (document.head || document.documentElement).appendChild(css);
+    function ensureMobileFooter() {
+      var f = document.getElementById('mp-footer-mobile');
+      var phone = document.body && document.body.classList.contains('mobile');
+      var pages = [].filter.call(document.querySelectorAll('.page'), function (pg) {
+        return !pg.classList.contains('pinned') && !pg.classList.contains('fixed') && pg.offsetHeight > 0;
+      });
+      var last = pages[pages.length - 1];
+      var has = [].some.call(document.querySelectorAll('#mp-footer'), function (e) { return e.offsetHeight > 0; });
+      if (!phone || !last || has) { if (f) f.remove(); return; }
+      if (f && f.previousElementSibling === last) return;
+      if (!f) {
+        f = document.createElement('div');
+        f.id = 'mp-footer-mobile';
+        f.innerHTML = '<div>All Rights Reserved.</div><div>Marc Palmh\u00f8j \u00a9 2026</div>';
+      }
+      last.parentNode.insertBefore(f, last.nextSibling);
+    }
+    setInterval(ensureMobileFooter, 400);
+  })();
   window.__localizeMedia = local;
 })();
