@@ -166,8 +166,8 @@
   // Desktop menu: name and links 15% bigger.
   (function () {
     var st = document.createElement('style');
-    st.textContent = 'body:not(.mobile) .brand{font-size:calc(1.55rem * 1.15) !important}' +
-      'body:not(.mobile) .nav-link{font-size:calc(1.35rem * 1.15) !important}';
+    st.textContent = 'body:not(.mobile) .brand{font-size:calc(1.55rem * 1.0695) !important}' +
+      'body:not(.mobile) .nav-link{font-size:calc(1.35rem * 1.0695) !important}';
     (document.head || document.documentElement).appendChild(st);
   })();
 
