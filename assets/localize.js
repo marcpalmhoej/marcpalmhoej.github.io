@@ -186,7 +186,6 @@
       'body:not(.mobile) .about-me,body:not(.mobile) .clients,body:not(.mobile) .education-work{top:0 !important;margin-top:0 !important}' +
       '.education-work .entry-gap{display:block;height:1.39em}' +
       'body.mobile .education-work .entry-gap{height:1.18em}' +
-      'body.mobile .nav-link{translate:0 15vh}' +
       '.about-text,.about-text p,#work,#education,.clients{padding-top:0 !important;margin-top:0 !important;vertical-align:top !important}' +
       '.about-text p,.address p,.address a,' +
       '.clients,#education,#work{' +
@@ -352,8 +351,9 @@
   // Footer on phones: one at the very bottom of every page, clear of the menu button.
   (function () {
     var css = document.createElement('style');
-    css.textContent = '#mp-footer-mobile{display:flex;justify-content:space-between;align-items:center;box-sizing:border-box;width:auto;clear:both;' +
-      'margin:40px 16px 0;padding:10px 0 80px;border-top:1px solid #444;color:rgba(255,255,255,.85);font-size:.95rem;line-height:1.4}';
+    css.textContent = '#mp-footer-mobile{display:grid;grid-template-columns:1fr 1fr;align-items:center;box-sizing:border-box;width:auto;clear:both;' +
+      'margin:40px 8px 0;padding:10px 0 calc(14px + env(safe-area-inset-bottom));border-top:1px solid #444;color:rgba(255,255,255,.85);font-size:.95rem;line-height:1.4}' +
+      '#mp-footer-mobile>div:first-child{text-align:left}#mp-footer-mobile>div:last-child{text-align:right}';
     (document.head || document.documentElement).appendChild(css);
     function ensureMobileFooter() {
       var f = document.getElementById('mp-footer-mobile');
@@ -373,6 +373,21 @@
       last.parentNode.insertBefore(f, last.nextSibling);
     }
     setInterval(ensureMobileFooter, 400);
+    // Lift the menu button above the footer when the footer is on screen, so they never overlap.
+    function liftMenuButton() {
+      var f = document.getElementById('mp-footer-mobile'), b = document.querySelector('.menu-button');
+      if (!b) return;
+      var lift = 0;
+      if (f) {
+        var bottom = b.getBoundingClientRect().bottom + (parseFloat(b.getAttribute('data-lift')) || 0);
+        lift = Math.max(0, Math.round(bottom - f.getBoundingClientRect().top + 6));
+      }
+      if (b.getAttribute('data-lift') === String(lift)) return;
+      b.setAttribute('data-lift', lift);
+      b.style.translate = lift ? '0 ' + (-lift) + 'px' : '';
+    }
+    window.addEventListener('scroll', liftMenuButton, true);
+    setInterval(liftMenuButton, 200);
   })();
   window.__localizeMedia = local;
 })();
