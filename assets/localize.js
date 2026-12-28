@@ -190,7 +190,8 @@
       'body.mobile .project-block .text-columns{gap:12px !important}' +
       'body.mobile .project-block .column-1{flex:0 0 38% !important;min-width:0}' +
       'body.mobile .project-block .column-2{flex:1 1 0 !important;min-width:0}' +
-      'body.mobile .project-block .video-info{white-space:nowrap}' +
+      'body.mobile .project-block .video-info{white-space:nowrap;-webkit-text-size-adjust:100%;text-size-adjust:100%}' +
+      'body.mobile .project-block .column-text{-webkit-text-size-adjust:100%;text-size-adjust:100%}' +
       'body.mobile .project-block .video-info strong{font-size:inherit !important}' +
       'body.mobile column-set:has(.about-me){display:grid !important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:12px !important;row-gap:0 !important;align-items:start}' +
       'body.mobile column-set:has(.about-me) > column-unit{min-width:0;width:auto !important;max-width:none !important}' +
@@ -449,7 +450,16 @@
         if (mail && mail.textContent.trim() === 'Mail') mail.textContent = 'Mail (Request Portfolio)';
         // Mail and Phone: identical size, matching the client list (iOS can otherwise inflate one line).
         if (list) {
-          var size = getComputedStyle(list).fontSize;
+          var size = parseFloat(getComputedStyle(list).fontSize);
+          if (mail) {
+            var cell = mail.closest('.contact-moved'), rg = document.createRange();
+            mail.style.whiteSpace = 'nowrap';
+            rg.selectNodeContents(mail);
+            var wide = rg.getBoundingClientRect().width, now = parseFloat(getComputedStyle(mail).fontSize);
+            var room = set.getBoundingClientRect().right - cell.getBoundingClientRect().left - 2;
+            if (wide && room > 0) size = Math.min(size, Math.floor(now * room / wide * 10) / 10);
+          }
+          size = size + 'px';
           [].forEach.call(set.querySelectorAll('.contact-moved .address p, .contact-moved .address a'), function (el) {
             if (el.style.fontSize !== size) el.style.setProperty('font-size', size, 'important');
             el.style.setProperty('-webkit-text-size-adjust', '100%');
@@ -472,15 +482,16 @@
       });
       var foot = document.getElementById('mp-footer');
       var limit = foot && foot.offsetHeight ? Math.min(foot.getBoundingClientRect().top, innerHeight - 60) : innerHeight - 90;
+      var below = contact.offsetHeight + 14;
       var top = bottom + 30, ratio = img.naturalWidth ? img.naturalWidth / img.naturalHeight : 0.725;
-      var w = Math.round(Math.max(120, Math.min(innerWidth * 0.19, (limit - top - 30) * ratio)));
+      var w = Math.round(Math.max(120, Math.min(innerWidth * 0.19, (limit - top - below - 18) * ratio)));
       var box = (img.offsetParent || set).getBoundingClientRect();
       img.style.left = (left - box.left) + 'px';
       img.style.top = (top - box.top) + 'px';
       img.style.width = w + 'px';
       var cbox = (contact.offsetParent || set).getBoundingClientRect();
-      contact.style.left = (left + w + 16 - cbox.left) + 'px';
-      contact.style.top = (top + w / ratio - contact.offsetHeight - cbox.top) + 'px';
+      contact.style.left = (left - cbox.left) + 'px';
+      contact.style.top = (top + w / ratio + 12 - cbox.top) + 'px';
     }
     setInterval(ensurePortrait, 300);
     // Phone project pages: description 5% larger; Year / Client / Sound each stay on one line.
@@ -490,7 +501,8 @@
         if (!block.offsetWidth) return;
         var key = innerWidth + '/' + block.offsetWidth;
         var text = block.querySelector('.column-text'), info = block.querySelector('.video-info');
-        if (block.__fit === key && (!text || text.style.fontSize) ) return;
+        var spills = info && info.scrollWidth > info.clientWidth + 1;
+        if (block.__fit === key && !spills && (!text || text.style.fontSize)) return;
         block.__fit = key;
         if (text) {
           text.style.fontSize = '';
