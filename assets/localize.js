@@ -203,7 +203,7 @@
       'body.mobile column-set:has(.about-me) .clients{grid-column:2;grid-row:2;align-self:start;margin-bottom:0 !important;top:0 !important}' +
       'body.mobile column-set:has(.about-me) column-unit:has(.clients) > h2{grid-column:2;grid-row:2;align-self:start;margin-top:26px !important}' +
       'body.mobile column-set:has(.about-me) column-unit:has(.clients) > br{display:none}' +
-      'body.mobile column-set:has(.about-me) .contact-moved{grid-column:2;grid-row:3;align-self:end;justify-self:start;text-align:left;margin:0 !important}' +
+      'body.mobile column-set:has(.about-me) .contact-moved{grid-column:1;grid-row:4;align-self:start;justify-self:start;text-align:left;margin:10px 0 0 !important}' +
       'body.mobile column-set:has(.about-me) .contact-moved .contactme-mobile,body.mobile column-set:has(.about-me) .contact-moved > br{display:none !important}' +
       'body.mobile column-set:has(.about-me) .contact-moved .address,body.mobile column-set:has(.about-me) .contact-moved .address-wrapper{text-align:left;margin:0 !important;padding:0 !important}' +
       'body.mobile #mp-portrait{grid-column:1;grid-row:3;width:100%;height:auto;display:block;margin-top:26px}' +
@@ -408,7 +408,7 @@
       if (!f) {
         f = document.createElement('div');
         f.id = 'mp-footer-mobile';
-        f.innerHTML = '<div>Marc Palmh\u00f8j \u00a9 2026</div><div>All Rights Reserved.</div>';
+        f.innerHTML = '<div>All Rights Reserved.</div><div>Marc Palmh\u00f8j \u00a9 2026</div>';
       }
       last.parentNode.insertBefore(f, last.nextSibling);
     }
