@@ -185,7 +185,7 @@
     st.textContent = 'body:not(.mobile) .about-me .contactme h2 br{display:none !important}' +
       'body:not(.mobile) .about-me,body:not(.mobile) .clients,body:not(.mobile) .education-work{top:0 !important;margin-top:0 !important}' +
       '.education-work .entry-gap{display:block;height:1.45em}' +
-      'body.mobile .nav-link{translate:0 -10vh}' +
+      'body.mobile .nav-link{translate:0 5vh}' +
       'body.mobile .nav-link.active{font-weight:600 !important;color:#fff !important;text-decoration:underline !important;text-underline-offset:4px}' +
       'body:not(.mobile) .about-me .contactme-mobile{margin-top:-46px !important}' +
       'body.mobile .education-work .entry-gap{height:1.23em}' +
