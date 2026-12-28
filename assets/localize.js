@@ -349,7 +349,7 @@
     var css = document.createElement('style');
     css.textContent =
       '#mp-footer .mp-footer-left,#mp-footer .mp-footer-right{font-size:1.05rem !important}' +
-      '#mp-footer{margin-top:1rem;padding-left:17.5px}' +
+      '#mp-footer{margin-top:1rem}' +
       '#mp-footer .mp-footer-inner{border-top:1px solid #444;padding-top:.5rem;display:flex;justify-content:space-between;align-items:center;width:100%}' +
       '#mp-footer .mp-footer-left{text-align:left;padding-left:0}#mp-footer .mp-footer-right{text-align:right}';
     (document.head || document.documentElement).appendChild(css);
@@ -374,6 +374,17 @@
       pc.appendChild(bc);
     }
     setInterval(ensureFooter, 400);
+    // Line the footer's left edge up with the About text, whatever the window width.
+    function alignFooter() {
+      var f = document.getElementById('mp-footer');
+      var t = [].filter.call(document.querySelectorAll('.about-text p'), function (e) { return e.offsetWidth; })[0];
+      if (!f || !t) return;
+      var cur = parseFloat(f.style.paddingLeft) || 0;
+      var next = cur + t.getBoundingClientRect().left - (f.getBoundingClientRect().left + cur);
+      if (Math.abs(next - cur) > 0.5) f.style.paddingLeft = Math.max(0, next) + 'px';
+    }
+    setInterval(alignFooter, 300);
+    window.addEventListener('resize', alignFooter);
   })();
 
   // Footer on phones: one at the very bottom of every page, clear of the menu button.
