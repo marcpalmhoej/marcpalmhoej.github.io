@@ -208,6 +208,7 @@
       'body.mobile column-set:has(.about-me) .contact-moved .address,body.mobile column-set:has(.about-me) .contact-moved .address-wrapper{text-align:left;margin:0 !important;padding:0 !important}' +
       'body.mobile #mp-portrait{grid-column:1;grid-row:3;width:100%;height:auto;display:block;margin-top:26px}' +
       'body:not(.mobile) column-set:has(.about-me){position:relative}' +
+      'body:not(.mobile) column-set:has(.about-me){padding-left:1.32rem !important;box-sizing:border-box}' +
       'body:not(.mobile) #mp-portrait{position:absolute;display:block;height:auto;max-width:none}' +
       'body:not(.mobile) .about-me .contactme-mobile,body:not(.mobile) .about-me .address br{display:none !important}' +
       'body:not(.mobile) .about-me .address-wrapper{position:absolute;white-space:nowrap;margin:0 !important;padding:0 !important;width:max-content}' +
