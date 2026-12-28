@@ -201,6 +201,8 @@
       'body.mobile #mp-portrait{grid-column:1;grid-row:3;width:100%;height:auto;display:block;margin-top:26px}' +
       'body:not(.mobile) column-set:has(.about-me){position:relative}' +
       'body:not(.mobile) #mp-portrait{position:absolute;display:block;height:auto;max-width:none}' +
+      'body:not(.mobile) .about-me .contactme-mobile,body:not(.mobile) .about-me .address br{display:none !important}' +
+      'body:not(.mobile) .about-me .address-wrapper{position:absolute;white-space:nowrap;margin:0 !important;padding:0 !important;width:max-content}' +
       '#mp-footer-mobile{overflow:hidden}#mp-footer-mobile>div{will-change:transform}' +
       'body.mobile .nav-link.active{font-weight:600 !important;color:#fff !important;text-decoration:underline !important;text-underline-offset:4px}' +
       'body:not(.mobile) .about-me .contactme-mobile{margin-top:-46px !important}' +
@@ -422,6 +424,8 @@
       }
       if (document.body.classList.contains('mobile')) {
         img.style.left = img.style.top = img.style.width = '';
+        var aw = set.querySelector('.address-wrapper');
+        if (aw) aw.style.left = aw.style.top = '';
         // "Selected Clients" heading matches the "Work / Education" heading beside it.
         var we = set.querySelector('.education-work h2'), sc = home.querySelector(':scope > h2');
         if (we && sc && sc.style.fontSize !== getComputedStyle(we).fontSize) {
@@ -452,14 +456,26 @@
       if (list2) list2.style.removeProperty('margin-top');
       var mail2 = set.querySelector('a[href^="mailto:"]');
       if (mail2 && mail2.textContent.trim() === 'Mail') mail2.textContent = 'Mail (Request Portfolio)';
-      var head = [].filter.call(set.querySelectorAll('h2'), function (h) { return h.offsetHeight && h.textContent.trim() === 'Contact Me'; })[0];
-      var link = [].filter.call(document.querySelectorAll('.nav-link'), function (a) { return a.offsetHeight; })[0];
-      if (!head || !link) return;
-      var box = (img.offsetParent || set).getBoundingClientRect(), x = link.getBoundingClientRect().left;
-      var w = Math.min(260, innerWidth - x - 24);
-      img.style.left = (x - box.left) + 'px';
-      img.style.top = (head.getBoundingClientRect().top - box.top + 3) + 'px';
+      // Desktop: portrait under the About text, Mail and Phone beside its bottom edge.
+      var text = [].filter.call(set.querySelectorAll('.about-text p'), function (e) { return e.offsetHeight && e.textContent.trim(); });
+      var contact = set.querySelector('.about-me .address-wrapper');
+      if (!text.length || !contact) return;
+      var range = document.createRange(), bottom = 0, left = text[0].getBoundingClientRect().left;
+      text.forEach(function (p) {
+        range.selectNodeContents(p);
+        [].forEach.call(range.getClientRects(), function (r) { if (r.width > 5) bottom = Math.max(bottom, r.bottom); });
+      });
+      var foot = document.getElementById('mp-footer');
+      var limit = foot && foot.offsetHeight ? Math.min(foot.getBoundingClientRect().top, innerHeight - 60) : innerHeight - 90;
+      var top = bottom + 30, ratio = img.naturalWidth ? img.naturalWidth / img.naturalHeight : 0.725;
+      var w = Math.round(Math.max(120, Math.min(innerWidth * 0.19, (limit - top - 30) * ratio)));
+      var box = (img.offsetParent || set).getBoundingClientRect();
+      img.style.left = (left - box.left) + 'px';
+      img.style.top = (top - box.top) + 'px';
       img.style.width = w + 'px';
+      var cbox = (contact.offsetParent || set).getBoundingClientRect();
+      contact.style.left = (left + w + 16 - cbox.left) + 'px';
+      contact.style.top = (top + w / ratio - contact.offsetHeight - cbox.top) + 'px';
     }
     setInterval(ensurePortrait, 300);
     window.addEventListener('resize', ensurePortrait);
