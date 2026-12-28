@@ -192,11 +192,13 @@
       'body.mobile column-set:has(.about-me) > column-unit[slot="0"]{grid-column:1 / -1}' +
       'body.mobile column-set:has(.about-me) > column-unit:has(.clients){display:contents !important}' +
       'body.mobile column-set:has(.about-me) > column-unit:has(.education-work){grid-column:1;grid-row:2;margin-top:26px !important}' +
-      'body.mobile column-set:has(.about-me) .clients{grid-column:2;grid-row:2;align-self:start;margin:60px 0 0 !important;top:0 !important}' +
+      'body.mobile column-set:has(.about-me) .clients{grid-column:2;grid-row:2;align-self:start;margin-bottom:0 !important;top:0 !important}' +
       'body.mobile column-set:has(.about-me) column-unit:has(.clients) > h2{grid-column:2;grid-row:2;align-self:start;margin-top:26px !important}' +
       'body.mobile column-set:has(.about-me) column-unit:has(.clients) > br{display:none}' +
-      'body.mobile column-set:has(.about-me) .contact-moved{grid-column:1;grid-row:3;margin:26px 0 0 !important}' +
-      'body.mobile #mp-portrait{grid-column:2;grid-row:3;width:100%;height:auto;display:block;margin-top:26px}' +
+      'body.mobile column-set:has(.about-me) .contact-moved{grid-column:2;grid-row:3;align-self:end;justify-self:end;text-align:right;margin:0 !important}' +
+      'body.mobile column-set:has(.about-me) .contact-moved .contactme-mobile,body.mobile column-set:has(.about-me) .contact-moved > br{display:none !important}' +
+      'body.mobile column-set:has(.about-me) .contact-moved .address,body.mobile column-set:has(.about-me) .contact-moved .address-wrapper{text-align:right;margin:0 !important;padding:0 !important}' +
+      'body.mobile #mp-portrait{grid-column:1;grid-row:3;width:100%;height:auto;display:block;margin-top:26px}' +
       'body:not(.mobile) column-set:has(.about-me){position:relative}' +
       'body:not(.mobile) #mp-portrait{position:absolute;display:block;height:auto;max-width:none}' +
       '#mp-footer-mobile{overflow:hidden}#mp-footer-mobile>div{will-change:transform}' +
@@ -426,8 +428,22 @@
           sc.style.fontSize = getComputedStyle(we).fontSize;
           sc.style.lineHeight = getComputedStyle(we).lineHeight;
         }
+        // Start the client list level with the first job line, whatever the phone's font metrics are.
+        var year = [].filter.call(set.querySelectorAll('.education-work .year'), function (y) { return y.offsetHeight; })[0];
+        var list = home.querySelector('.clients');
+        if (year && list) {
+          var cur = parseFloat(getComputedStyle(list).marginTop) || 0;
+          var diff = year.getBoundingClientRect().top - list.getBoundingClientRect().top;
+          if (Math.abs(diff) > 0.5) list.style.setProperty('margin-top', Math.max(0, cur + diff) + 'px', 'important');
+        }
+        var mail = set.querySelector('.contact-moved a[href^="mailto:"]');
+        if (mail && mail.textContent.trim() !== 'Mail') mail.textContent = 'Mail';
         return;
       }
+      var list2 = home.querySelector('.clients');
+      if (list2) list2.style.removeProperty('margin-top');
+      var mail2 = set.querySelector('a[href^="mailto:"]');
+      if (mail2 && mail2.textContent.trim() === 'Mail') mail2.textContent = 'Mail (Request Portfolio)';
       var head = [].filter.call(set.querySelectorAll('h2'), function (h) { return h.offsetHeight && h.textContent.trim() === 'Contact Me'; })[0];
       var link = [].filter.call(document.querySelectorAll('.nav-link'), function (a) { return a.offsetHeight; })[0];
       if (!head || !link) return;
