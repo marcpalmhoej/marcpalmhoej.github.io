@@ -187,6 +187,10 @@
       '.education-work .entry-gap{display:block;height:1.45em}' +
       'body.mobile .nav-link{translate:0 5vh}' +
       'body.mobile .menu-button{translate:-2vw 2vh}' +
+      'body.mobile .project-block .text-columns{gap:12px !important}' +
+      'body.mobile .project-block .column-1{flex:0 0 38% !important;min-width:0}' +
+      'body.mobile .project-block .column-2{flex:1 1 0 !important;min-width:0}' +
+      'body.mobile .project-block .video-info{white-space:nowrap}' +
       'body.mobile column-set:has(.about-me){display:grid !important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:12px !important;row-gap:0 !important;align-items:start}' +
       'body.mobile column-set:has(.about-me) > column-unit{min-width:0;width:auto !important;max-width:none !important}' +
       'body.mobile column-set:has(.about-me) > column-unit[slot="0"]{grid-column:1 / -1}' +
@@ -478,6 +482,34 @@
       contact.style.top = (top + w / ratio - contact.offsetHeight - cbox.top) + 'px';
     }
     setInterval(ensurePortrait, 300);
+    // Phone project pages: description 5% larger; Year / Client / Sound each stay on one line.
+    function fitProjectText() {
+      if (!document.body || !document.body.classList.contains('mobile')) return;
+      [].forEach.call(document.querySelectorAll('.project-block'), function (block) {
+        if (!block.offsetWidth) return;
+        var key = innerWidth + '/' + block.offsetWidth;
+        var text = block.querySelector('.column-text'), info = block.querySelector('.video-info');
+        if (block.__fit === key && (!text || text.style.fontSize) ) return;
+        block.__fit = key;
+        if (text) {
+          text.style.fontSize = '';
+          text.style.setProperty('font-size', (parseFloat(getComputedStyle(text).fontSize) * 1.05) + 'px', 'important');
+        }
+        if (info) {
+          info.style.fontSize = '';
+          var range = document.createRange();
+          range.selectNodeContents(info);
+          var left = info.getBoundingClientRect().left, need = 0;
+          [].forEach.call(range.getClientRects(), function (r) { need = Math.max(need, r.right - left); });
+          var room = info.clientWidth;
+          if (room && need > room) info.style.setProperty('font-size', (parseFloat(getComputedStyle(info).fontSize) * room / need * 0.98) + 'px', 'important');
+        }
+      });
+    }
+    setInterval(fitProjectText, 300);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      [].forEach.call(document.querySelectorAll('.project-block'), function (b) { b.__fit = null; });
+    });
     window.addEventListener('resize', ensurePortrait);
     // Footer parallax: its text moves slower than the page while it scrolls into view.
     function footerParallax() {
