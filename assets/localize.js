@@ -186,6 +186,8 @@
       'body:not(.mobile) .about-me,body:not(.mobile) .clients,body:not(.mobile) .education-work{top:0 !important;margin-top:0 !important}' +
       '.education-work .entry-gap{display:block;height:1.45em}' +
       'body.mobile .nav-link{translate:0 5vh}' +
+      'body.mobile .menu-button{translate:-2vw 2vh}' +
+      '#mp-footer-mobile{overflow:hidden}#mp-footer-mobile>div{will-change:transform}' +
       'body.mobile .nav-link.active{font-weight:600 !important;color:#fff !important;text-decoration:underline !important;text-underline-offset:4px}' +
       'body:not(.mobile) .about-me .contactme-mobile{margin-top:-46px !important}' +
       'body.mobile .education-work .entry-gap{height:1.23em}' +
@@ -387,9 +389,19 @@
       }
       if (b.getAttribute('data-lift') === String(lift)) return;
       b.setAttribute('data-lift', lift);
-      b.style.translate = lift ? '0 ' + (-lift) + 'px' : '';
+      b.style.translate = lift ? '-2vw calc(2vh - ' + lift + 'px)' : '';
     }
     window.addEventListener('scroll', liftMenuButton, true);
+    // Footer parallax: its text moves slower than the page while it scrolls into view.
+    function footerParallax() {
+      var f = document.getElementById('mp-footer-mobile');
+      if (!f) return;
+      var r = f.getBoundingClientRect();
+      var hidden = Math.max(0, Math.min(r.height, r.bottom - innerHeight));
+      [].forEach.call(f.children, function (c) { c.style.transform = 'translateY(' + (-hidden * 0.6) + 'px)'; });
+    }
+    window.addEventListener('scroll', footerParallax, { capture: true, passive: true });
+    setInterval(footerParallax, 300);
     setInterval(liftMenuButton, 200);
   })();
   // Menu: keep the current section bold and underlined (Info on the info page, Works everywhere else).
