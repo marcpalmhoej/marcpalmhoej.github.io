@@ -187,6 +187,18 @@
       '.education-work .entry-gap{display:block;height:1.45em}' +
       'body.mobile .nav-link{translate:0 5vh}' +
       'body.mobile .menu-button{translate:-2vw 2vh}' +
+      'body.mobile column-set:has(.about-me){display:grid !important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:12px !important;row-gap:0 !important;align-items:start}' +
+      'body.mobile column-set:has(.about-me) > column-unit{min-width:0;width:auto !important;max-width:none !important}' +
+      'body.mobile column-set:has(.about-me) > column-unit[slot="0"]{grid-column:1 / -1}' +
+      'body.mobile column-set:has(.about-me) > column-unit:has(.clients){display:contents !important}' +
+      'body.mobile column-set:has(.about-me) > column-unit:has(.education-work){grid-column:1;grid-row:2;margin-top:26px !important}' +
+      'body.mobile column-set:has(.about-me) .clients{grid-column:2;grid-row:2;align-self:start;margin:60px 0 0 !important;top:0 !important}' +
+      'body.mobile column-set:has(.about-me) column-unit:has(.clients) > h2{grid-column:2;grid-row:2;align-self:start;margin-top:26px !important}' +
+      'body.mobile column-set:has(.about-me) column-unit:has(.clients) > br{display:none}' +
+      'body.mobile column-set:has(.about-me) .contact-moved{grid-column:1;grid-row:3;margin:26px 0 0 !important}' +
+      'body.mobile #mp-portrait{grid-column:2;grid-row:3;width:100%;height:auto;display:block;margin-top:26px}' +
+      'body:not(.mobile) column-set:has(.about-me){position:relative}' +
+      'body:not(.mobile) #mp-portrait{position:absolute;display:block;height:auto;max-width:none}' +
       '#mp-footer-mobile{overflow:hidden}#mp-footer-mobile>div{will-change:transform}' +
       'body.mobile .nav-link.active{font-weight:600 !important;color:#fff !important;text-decoration:underline !important;text-underline-offset:4px}' +
       'body:not(.mobile) .about-me .contactme-mobile{margin-top:-46px !important}' +
@@ -392,6 +404,41 @@
       b.style.translate = lift ? '-2vw calc(2vh - ' + lift + 'px)' : '';
     }
     window.addEventListener('scroll', liftMenuButton, true);
+    // Portrait on the info page: beside Contact Me (mobile: in the grid; desktop: under the menu column).
+    function ensurePortrait() {
+      var set = [].filter.call(document.querySelectorAll('column-set'), function (c) { return c.querySelector('.about-me'); })[0];
+      if (!set) return;
+      var img = set.querySelector('#mp-portrait');
+      var home = set.querySelector('.clients') && set.querySelector('.clients').closest('column-unit');
+      if (!home) return;
+      if (!img) {
+        img = document.createElement('img');
+        img.id = 'mp-portrait';
+        img.alt = 'Portrait of Marc Palmh\u00f8j';
+        img.src = '/assets/media/portrait.jpg';
+        home.appendChild(img);
+      }
+      if (document.body.classList.contains('mobile')) {
+        img.style.left = img.style.top = img.style.width = '';
+        // "Selected Clients" heading matches the "Work / Education" heading beside it.
+        var we = set.querySelector('.education-work h2'), sc = home.querySelector(':scope > h2');
+        if (we && sc && sc.style.fontSize !== getComputedStyle(we).fontSize) {
+          sc.style.fontSize = getComputedStyle(we).fontSize;
+          sc.style.lineHeight = getComputedStyle(we).lineHeight;
+        }
+        return;
+      }
+      var head = [].filter.call(set.querySelectorAll('h2'), function (h) { return h.offsetHeight && h.textContent.trim() === 'Contact Me'; })[0];
+      var link = [].filter.call(document.querySelectorAll('.nav-link'), function (a) { return a.offsetHeight; })[0];
+      if (!head || !link) return;
+      var box = (img.offsetParent || set).getBoundingClientRect(), x = link.getBoundingClientRect().left;
+      var w = Math.min(260, innerWidth - x - 24);
+      img.style.left = (x - box.left) + 'px';
+      img.style.top = (head.getBoundingClientRect().top - box.top + 3) + 'px';
+      img.style.width = w + 'px';
+    }
+    setInterval(ensurePortrait, 300);
+    window.addEventListener('resize', ensurePortrait);
     // Footer parallax: its text moves slower than the page while it scrolls into view.
     function footerParallax() {
       var f = document.getElementById('mp-footer-mobile');
