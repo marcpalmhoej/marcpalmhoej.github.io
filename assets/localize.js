@@ -417,7 +417,7 @@
         img = document.createElement('img');
         img.id = 'mp-portrait';
         img.alt = 'Portrait of Marc Palmh\u00f8j';
-        img.src = '/assets/media/portrait-crop.jpg';
+        img.src = '/assets/media/portrait-2.jpg';
         home.appendChild(img);
       }
       if (document.body.classList.contains('mobile')) {
@@ -437,7 +437,15 @@
           if (Math.abs(diff) > 0.5) list.style.setProperty('margin-top', Math.max(0, cur + diff) + 'px', 'important');
         }
         var mail = set.querySelector('.contact-moved a[href^="mailto:"]');
-        if (mail && mail.textContent.trim() !== 'Mail') mail.textContent = 'Mail';
+        if (mail && mail.textContent.trim() === 'Mail') mail.textContent = 'Mail (Request Portfolio)';
+        // Mail and Phone: identical size, matching the client list (iOS can otherwise inflate one line).
+        if (list) {
+          var size = getComputedStyle(list).fontSize;
+          [].forEach.call(set.querySelectorAll('.contact-moved .address p, .contact-moved .address a'), function (el) {
+            if (el.style.fontSize !== size) el.style.setProperty('font-size', size, 'important');
+            el.style.setProperty('-webkit-text-size-adjust', '100%');
+          });
+        }
         return;
       }
       var list2 = home.querySelector('.clients');
