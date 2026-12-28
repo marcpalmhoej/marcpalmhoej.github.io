@@ -195,9 +195,9 @@
       'body.mobile column-set:has(.about-me) .clients{grid-column:2;grid-row:2;align-self:start;margin-bottom:0 !important;top:0 !important}' +
       'body.mobile column-set:has(.about-me) column-unit:has(.clients) > h2{grid-column:2;grid-row:2;align-self:start;margin-top:26px !important}' +
       'body.mobile column-set:has(.about-me) column-unit:has(.clients) > br{display:none}' +
-      'body.mobile column-set:has(.about-me) .contact-moved{grid-column:2;grid-row:3;align-self:end;justify-self:end;text-align:right;margin:0 !important}' +
+      'body.mobile column-set:has(.about-me) .contact-moved{grid-column:2;grid-row:3;align-self:end;justify-self:start;text-align:left;margin:0 !important}' +
       'body.mobile column-set:has(.about-me) .contact-moved .contactme-mobile,body.mobile column-set:has(.about-me) .contact-moved > br{display:none !important}' +
-      'body.mobile column-set:has(.about-me) .contact-moved .address,body.mobile column-set:has(.about-me) .contact-moved .address-wrapper{text-align:right;margin:0 !important;padding:0 !important}' +
+      'body.mobile column-set:has(.about-me) .contact-moved .address,body.mobile column-set:has(.about-me) .contact-moved .address-wrapper{text-align:left;margin:0 !important;padding:0 !important}' +
       'body.mobile #mp-portrait{grid-column:1;grid-row:3;width:100%;height:auto;display:block;margin-top:26px}' +
       'body:not(.mobile) column-set:has(.about-me){position:relative}' +
       'body:not(.mobile) #mp-portrait{position:absolute;display:block;height:auto;max-width:none}' +
@@ -417,7 +417,7 @@
         img = document.createElement('img');
         img.id = 'mp-portrait';
         img.alt = 'Portrait of Marc Palmh\u00f8j';
-        img.src = '/assets/media/portrait.jpg';
+        img.src = '/assets/media/portrait-crop.jpg';
         home.appendChild(img);
       }
       if (document.body.classList.contains('mobile')) {
