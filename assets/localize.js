@@ -191,6 +191,7 @@
       'body.mobile .project-block .column-1{flex:0 0 38% !important;min-width:0}' +
       'body.mobile .project-block .column-2{flex:1 1 0 !important;min-width:0}' +
       'body.mobile .project-block .video-info{white-space:nowrap}' +
+      'body.mobile .project-block .video-info strong{font-size:inherit !important}' +
       'body.mobile column-set:has(.about-me){display:grid !important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:12px !important;row-gap:0 !important;align-items:start}' +
       'body.mobile column-set:has(.about-me) > column-unit{min-width:0;width:auto !important;max-width:none !important}' +
       'body.mobile column-set:has(.about-me) > column-unit[slot="0"]{grid-column:1 / -1}' +
